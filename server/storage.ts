@@ -30,6 +30,7 @@ export interface IStorage {
 
   // Contact methods
   getContacts(): Promise<Contact[]>;
+  getContact(id: string): Promise<Contact | undefined>;
   createContact(contact: InsertContact): Promise<Contact>;
   createContacts(contacts: InsertContact[]): Promise<Contact[]>;
 
@@ -125,6 +126,11 @@ export class DatabaseStorage implements IStorage {
 
   async getContacts(): Promise<Contact[]> {
     return await db.select().from(contacts).orderBy(desc(contacts.createdAt));
+  }
+
+  async getContact(id: string): Promise<Contact | undefined> {
+    const [contact] = await db.select().from(contacts).where(eq(contacts.id, id));
+    return contact || undefined;
   }
 
   async createContact(contact: InsertContact): Promise<Contact> {

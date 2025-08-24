@@ -61,17 +61,24 @@ export const messageBlasts = pgTable("message_blasts", {
   sentCount: integer("sent_count").default(0),
   deliveredCount: integer("delivered_count").default(0),
   failedCount: integer("failed_count").default(0),
+  startedAt: timestamp("started_at"),
+  completedAt: timestamp("completed_at"),
   createdAt: timestamp("created_at").default(sql`now()`),
 });
 
 export const messageQueue = pgTable("message_queue", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  blastId: varchar("blast_id").references(() => messageBlasts.id),
-  messageId: varchar("message_id").references(() => messages.id),
-  priority: integer("priority").default(0),
-  attempts: integer("attempts").default(0),
-  scheduledAt: timestamp("scheduled_at").default(sql`now()`),
-  processedAt: timestamp("processed_at"),
+  messageBlastId: varchar("message_blast_id").references(() => messageBlasts.id),
+  deviceId: varchar("device_id").references(() => devices.id),
+  contactId: varchar("contact_id").references(() => contacts.id),
+  templateId: varchar("template_id").references(() => templates.id),
+  content: text("content").notNull(),
+  imageUrl: text("image_url"),
+  status: text("status").notNull().default("pending"), // pending, sent, failed
+  messageId: text("message_id"), // WhatsApp message ID
+  error: text("error"),
+  scheduledAt: timestamp("scheduled_at"),
+  sentAt: timestamp("sent_at"),
   createdAt: timestamp("created_at").default(sql`now()`),
 });
 
@@ -103,8 +110,10 @@ export const messageBlastsRelations = relations(messageBlasts, ({ one, many }) =
 }));
 
 export const messageQueueRelations = relations(messageQueue, ({ one }) => ({
-  blast: one(messageBlasts, { fields: [messageQueue.blastId], references: [messageBlasts.id] }),
-  message: one(messages, { fields: [messageQueue.messageId], references: [messages.id] }),
+  blast: one(messageBlasts, { fields: [messageQueue.messageBlastId], references: [messageBlasts.id] }),
+  device: one(devices, { fields: [messageQueue.deviceId], references: [devices.id] }),
+  contact: one(contacts, { fields: [messageQueue.contactId], references: [contacts.id] }),
+  template: one(templates, { fields: [messageQueue.templateId], references: [templates.id] }),
 }));
 
 // Insert schemas
@@ -141,12 +150,14 @@ export const insertMessageBlastSchema = createInsertSchema(messageBlasts).omit({
   sentCount: true,
   deliveredCount: true,
   failedCount: true,
+  startedAt: true,
+  completedAt: true,
 });
 
 export const insertMessageQueueSchema = createInsertSchema(messageQueue).omit({
   id: true,
   createdAt: true,
-  processedAt: true,
+  sentAt: true,
 });
 
 // Types

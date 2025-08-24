@@ -76,7 +76,7 @@ class QueueProcessor {
       });
 
       // Get template and contacts
-      const template = await storage.getTemplate(blast.templateId);
+      const template = blast.templateId ? await storage.getTemplate(blast.templateId) : null;
       if (!template) {
         await storage.updateMessageBlast(blast.id, { 
           status: 'failed',
@@ -124,12 +124,21 @@ class QueueProcessor {
         // Add interval delay for each contact
         scheduledAt.setSeconds(scheduledAt.getSeconds() + (queuedCount * (blast.interval || 10)));
 
+        // Replace placeholders in template content
+        let messageContent = template.content;
+        messageContent = messageContent.replace(/\{nama\}/gi, contact.name);
+        messageContent = messageContent.replace(/\{name\}/gi, contact.name);
+        messageContent = messageContent.replace(/\{nomor\}/gi, contact.phoneNumber);
+        messageContent = messageContent.replace(/\{phone\}/gi, contact.phoneNumber);
+        
+        console.log(`Template replacement for ${contact.name}: "${template.content}" -> "${messageContent}"`);
+
         await storage.createQueueItem({
           messageBlastId: blast.id,
           deviceId: blast.deviceId,
           contactId: contact.id,
           templateId: blast.templateId,
-          content: template.content,
+          content: messageContent, // Use replaced content
           imageUrl: blast.imageUrl,
           scheduledAt: scheduledAt,
           status: 'pending'
@@ -167,7 +176,7 @@ class QueueProcessor {
 
       try {
         // Get contact information
-        const contact = await storage.getContact(item.contactId);
+        const contact = item.contactId ? await storage.getContact(item.contactId) : null;
         if (!contact) {
           await storage.updateQueueItem(item.id, { 
             status: 'failed',

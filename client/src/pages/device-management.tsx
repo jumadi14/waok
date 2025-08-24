@@ -67,10 +67,15 @@ export default function DeviceManagement() {
       const response = await apiRequest("POST", "/api/devices", { name, status: "initializing" });
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: async (newDevice) => {
       queryClient.invalidateQueries({ queryKey: ["/api/devices"] });
       setNewDeviceName("");
-      toast({ title: "Device created successfully" });
+      toast({ title: `Device '${newDevice.name}' created successfully` });
+      
+      // Auto-connect the device to generate QR code
+      setTimeout(() => {
+        connectDeviceMutation.mutate(newDevice.id);
+      }, 500);
     },
     onError: () => {
       toast({ title: "Failed to create device", variant: "destructive" });
@@ -176,25 +181,19 @@ export default function DeviceManagement() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-800">Device Management</h1>
-          <p className="text-slate-500 mt-1">Manage your WhatsApp devices and connections</p>
-        </div>
-        <Button className="bg-blue-600 hover:bg-blue-700" data-testid="button-add-device">
-          <Plus className="w-4 h-4 mr-2" />
-          Add Device
-        </Button>
+      <div>
+        <h1 className="text-2xl font-semibold text-slate-800">Device Management</h1>
+        <p className="text-slate-500 mt-1">Manage your WhatsApp devices and connections</p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Add New Device</CardTitle>
+          <CardTitle>Add New WhatsApp Device</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleCreateDevice} className="flex space-x-3">
             <Input
-              placeholder="Device name (e.g., Office_1)"
+              placeholder="Device name (e.g., Office_1, MyPhone, Customer_Service)"
               value={newDeviceName}
               onChange={(e) => setNewDeviceName(e.target.value)}
               className="flex-1"
@@ -202,11 +201,11 @@ export default function DeviceManagement() {
             />
             <Button 
               type="submit" 
-              disabled={createDeviceMutation.isPending}
+              disabled={createDeviceMutation.isPending || connectDeviceMutation.isPending}
               className="bg-green-600 hover:bg-green-700"
               data-testid="button-initialize-device"
             >
-              {createDeviceMutation.isPending ? "Creating..." : "Initialize Device"}
+              {createDeviceMutation.isPending ? "Creating..." : connectDeviceMutation.isPending ? "Generating QR..." : "Add & Connect Device"}
             </Button>
           </form>
         </CardContent>
@@ -257,7 +256,7 @@ export default function DeviceManagement() {
           <CardTitle>Connected Devices</CardTitle>
         </CardHeader>
         <CardContent>
-          {!devices?.length ? (
+          {!(devices as any[])?.length ? (
             <div className="text-center py-8">
               <Smartphone className="w-12 h-12 text-slate-300 mx-auto mb-4" />
               <p className="text-slate-500">No devices connected yet</p>
@@ -276,7 +275,7 @@ export default function DeviceManagement() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  {devices?.map((device: any) => (
+                  {(devices as any[])?.map((device: any) => (
                     <tr key={device.id} className="hover:bg-slate-50">
                       <td className="py-3 px-4">
                         <div className="font-medium text-slate-800">{device.name}</div>

@@ -233,6 +233,9 @@ class WhatsAppService {
     try {
       const whatsappClient = this.clients.get(deviceId);
       
+      console.log(`Sending message: deviceId=${deviceId}, client exists=${!!whatsappClient}, status=${whatsappClient?.status}`);
+      console.log(`Active clients:`, Array.from(this.clients.keys()));
+      
       if (!whatsappClient || whatsappClient.status !== 'connected') {
         return {
           success: false,

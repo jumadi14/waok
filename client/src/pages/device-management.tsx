@@ -12,7 +12,7 @@ export default function DeviceManagement() {
   const [newDeviceName, setNewDeviceName] = useState("");
   const { toast } = useToast();
 
-  const { data: devices, isLoading } = useQuery({
+  const { data: devices = [], isLoading } = useQuery({
     queryKey: ["/api/devices"],
   });
 

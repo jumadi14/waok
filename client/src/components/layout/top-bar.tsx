@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { queryClient } from "@/lib/queryClient";
 
 export function TopBar() {
-  const { data: stats } = useQuery({
+  const { data: stats = { devicesCount: 0, messagesCount: 0, deliveryRate: 0, queueCount: 0 } } = useQuery({
     queryKey: ["/api/stats"],
   });
 
@@ -24,7 +24,7 @@ export function TopBar() {
           <div className="flex items-center space-x-2 px-3 py-2 bg-green-50 rounded-lg">
             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
             <span className="text-sm font-medium text-green-700">
-              {stats?.devicesCount || 0} Devices Online
+              {stats.devicesCount || 0} Devices Online
             </span>
           </div>
           {/* Refresh Button */}

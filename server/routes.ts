@@ -2,11 +2,13 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
+import { whatsappService } from "./whatsapp-service";
 import { insertDeviceSchema, insertTemplateSchema, insertContactSchema, insertMessageSchema, insertMessageBlastSchema } from "@shared/schema";
 import multer from "multer";
 import path from "path";
 import * as XLSX from "xlsx";
 import { z } from "zod";
+import fs from "fs";
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -75,6 +77,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // WhatsApp specific device endpoints
+  app.post("/api/devices/:id/connect", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const device = await storage.getDevice(id);
+      
+      if (!device) {
+        return res.status(404).json({ message: "Device not found" });
+      }
+
+      const result = await whatsappService.initializeDevice(device.name);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to connect device", error: String(error) });
+    }
+  });
+
+  app.post("/api/devices/:id/disconnect", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const result = await whatsappService.logoutDevice(id);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to disconnect device", error: String(error) });
+    }
+  });
+
+  app.post("/api/devices/:id/send-message", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { phoneNumber, message, mediaPath } = req.body;
+      
+      if (!phoneNumber || !message) {
+        return res.status(400).json({ message: "Phone number and message are required" });
+      }
+
+      const result = await whatsappService.sendMessage(id, phoneNumber, message, mediaPath);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to send message", error: String(error) });
+    }
+  });
+
+  app.post("/api/devices/:id/validate-numbers", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { phoneNumbers } = req.body;
+      
+      if (!Array.isArray(phoneNumbers)) {
+        return res.status(400).json({ message: "phoneNumbers must be an array" });
+      }
+
+      const result = await whatsappService.validatePhoneNumbers(id, phoneNumbers);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to validate phone numbers", error: String(error) });
+    }
+  });
+
   // Template routes
   app.get("/api/templates", async (req, res) => {
     try {
@@ -135,11 +196,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const workbook = XLSX.read(req.file.buffer, { type: 'buffer' });
       const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-      const rawData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+      const rawData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][];
 
-      const contacts = rawData.slice(1).map((row: any[]) => ({
-        name: row[0]?.toString() || '',
-        phoneNumber: row[1]?.toString() || '',
+      const contacts = rawData.slice(1).map((row) => ({
+        name: (row[0] as string) || '',
+        phoneNumber: (row[1] as string) || '',
       })).filter(contact => contact.name && contact.phoneNumber);
 
       const createdContacts = await storage.createContacts(contacts);
@@ -218,6 +279,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+
+  // Set WebSocket server for WhatsApp service
+  whatsappService.setWebSocketServer(wss);
 
   wss.on('connection', (ws: WebSocket) => {
     console.log('Client connected to WebSocket');

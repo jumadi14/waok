@@ -12,23 +12,23 @@ import {
 } from "lucide-react";
 
 export default function Dashboard() {
-  const { data: stats, isLoading: statsLoading } = useQuery({
+  const { data: stats = { devicesCount: 0, messagesCount: 0, deliveryRate: 0, queueCount: 0 }, isLoading: statsLoading } = useQuery({
     queryKey: ["/api/stats"],
   });
 
-  const { data: recentMessages } = useQuery({
+  const { data: recentMessages = [] } = useQuery({
     queryKey: ["/api/messages"],
   });
 
-  const { data: inboxMessages } = useQuery({
+  const { data: inboxMessages = [] } = useQuery({
     queryKey: ["/api/inbox"],
   });
 
-  const { data: devices } = useQuery({
+  const { data: devices = [] } = useQuery({
     queryKey: ["/api/devices"],
   });
 
-  const { data: templates } = useQuery({
+  const { data: templates = [] } = useQuery({
     queryKey: ["/api/templates"],
   });
 
@@ -58,7 +58,7 @@ export default function Dashboard() {
               <div>
                 <p className="text-sm font-medium text-slate-500">Connected Devices</p>
                 <p className="text-3xl font-bold text-slate-800 mt-2" data-testid="stat-devices">
-                  {stats?.devicesCount || 0}
+                  {stats.devicesCount || 0}
                 </p>
               </div>
               <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
@@ -79,7 +79,7 @@ export default function Dashboard() {
               <div>
                 <p className="text-sm font-medium text-slate-500">Messages Sent Today</p>
                 <p className="text-3xl font-bold text-slate-800 mt-2" data-testid="stat-messages">
-                  {stats?.messagesCount || 0}
+                  {stats.messagesCount || 0}
                 </p>
               </div>
               <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
@@ -100,7 +100,7 @@ export default function Dashboard() {
               <div>
                 <p className="text-sm font-medium text-slate-500">Delivery Rate</p>
                 <p className="text-3xl font-bold text-slate-800 mt-2" data-testid="stat-delivery">
-                  {stats?.deliveryRate || 0}%
+                  {stats.deliveryRate || 0}%
                 </p>
               </div>
               <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
@@ -121,7 +121,7 @@ export default function Dashboard() {
               <div>
                 <p className="text-sm font-medium text-slate-500">Queue Messages</p>
                 <p className="text-3xl font-bold text-slate-800 mt-2" data-testid="stat-queue">
-                  {stats?.queueCount || 0}
+                  {stats.queueCount || 0}
                 </p>
               </div>
               <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">

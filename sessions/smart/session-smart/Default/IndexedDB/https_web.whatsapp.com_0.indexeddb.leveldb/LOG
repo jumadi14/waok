@@ -1,44 +1,26 @@
-2025/08/24-05:51:28.587 28a1 Reusing MANIFEST /home/runner/workspace/sessions/smart/session-smart/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
-2025/08/24-05:51:28.589 28a1 Recovering log #55
-2025/08/24-05:51:28.641 28a1 Reusing old log /home/runner/workspace/sessions/smart/session-smart/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/000055.log 
-2025/08/24-05:51:29.027 28a3 Level-0 table #59: started
-2025/08/24-05:51:29.052 28a3 Level-0 table #59: 479347 bytes OK
-2025/08/24-05:51:29.060 28a3 Delete type=0 #55
-2025/08/24-05:51:29.060 28a3 Manual compaction at level-0 from '\x00\x17\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x18\x00\x00\x00' @ 0 : 0; will stop at '\x00\x19\x00\x00\x05' @ 339572 : 1
-2025/08/24-05:51:29.060 28a3 Compacting 1@0 + 1@1 files
-2025/08/24-05:51:29.114 28a3 Generated table #60@0: 40387 keys, 878251 bytes
-2025/08/24-05:51:29.114 28a3 Compacted 1@0 + 1@1 files => 878251 bytes
-2025/08/24-05:51:29.127 28a3 compacted to: files[ 0 1 2 0 0 0 0 ]
-2025/08/24-05:51:29.127 28a3 Delete type=2 #59
-2025/08/24-05:51:29.127 28a3 Manual compaction at level-0 from '\x00\x19\x00\x00\x05' @ 339572 : 1 .. '\x00\x18\x00\x00\x00' @ 0 : 0; will stop at (end)
-2025/08/24-05:51:29.134 28a1 Level-0 table #62: started
-2025/08/24-05:51:29.137 28a1 Level-0 table #62: 11015 bytes OK
-2025/08/24-05:51:29.147 28a1 Delete type=2 #56
-2025/08/24-05:51:29.147 28a1 Delete type=0 #58
-2025/08/24-05:51:29.147 28a1 Manual compaction at level-0 from '\x00\x18\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x19\x00\x00\x00' @ 0 : 0; will stop at '\x00\x18\x00\x00\x05' @ 340067 : 0
-2025/08/24-05:51:29.147 28a1 Compacting 1@0 + 1@1 files
-2025/08/24-05:51:29.197 28a1 Generated table #63@0: 40790 keys, 888284 bytes
-2025/08/24-05:51:29.197 28a1 Compacted 1@0 + 1@1 files => 888284 bytes
-2025/08/24-05:51:29.207 28a1 compacted to: files[ 0 1 2 0 0 0 0 ]
-2025/08/24-05:51:29.207 28a1 Delete type=2 #62
-2025/08/24-05:51:29.207 28a1 Manual compaction at level-0 from '\x00\x18\x00\x00\x05' @ 340067 : 0 .. '\x00\x19\x00\x00\x00' @ 0 : 0; will stop at (end)
-2025/08/24-05:51:29.207 28a1 Level-0 table #65: started
-2025/08/24-05:51:29.211 28a1 Level-0 table #65: 249 bytes OK
-2025/08/24-05:51:29.214 28a1 Delete type=2 #60
-2025/08/24-05:51:29.214 28a1 Delete type=0 #61
-2025/08/24-05:51:29.215 28a1 Manual compaction at level-0 from '\x00\x19\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x1a\x00\x00\x00' @ 0 : 0; will stop at '\x00\x19\x00\x00\x05' @ 340073 : 0
-2025/08/24-05:51:29.215 28a1 Compacting 1@0 + 1@1 files
-2025/08/24-05:51:29.248 28a1 Generated table #66@0: 40788 keys, 888055 bytes
-2025/08/24-05:51:29.248 28a1 Compacted 1@0 + 1@1 files => 888055 bytes
-2025/08/24-05:51:29.258 28a1 compacted to: files[ 0 1 2 0 0 0 0 ]
-2025/08/24-05:51:29.258 28a1 Delete type=2 #65
-2025/08/24-05:51:29.258 28a3 Manual compaction at level-0 from '\x00\x19\x00\x00\x05' @ 340073 : 0 .. '\x00\x1a\x00\x00\x00' @ 0 : 0; will stop at (end)
-2025/08/24-05:51:30.576 28a7 Compacting 1@1 + 2@2 files
-2025/08/24-05:51:30.647 28a7 Generated table #67@1: 36786 keys, 2191434 bytes
-2025/08/24-05:51:30.689 28a7 Generated table #68@1: 46319 keys, 1127882 bytes
-2025/08/24-05:51:30.689 28a7 Compacted 1@1 + 2@2 files => 3319316 bytes
-2025/08/24-05:51:30.695 28a7 compacted to: files[ 0 0 2 0 0 0 0 ]
-2025/08/24-05:51:30.695 28a7 Delete type=2 #53
-2025/08/24-05:51:30.695 28a7 Delete type=2 #54
-2025/08/24-05:51:30.695 28a7 Delete type=2 #63
-2025/08/24-05:51:30.696 28a7 Delete type=2 #66
+2025/08/24-05:57:01.771 2b11 Reusing MANIFEST /home/runner/workspace/sessions/smart/session-smart/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2025/08/24-05:57:01.771 2b11 Recovering log #64
+2025/08/24-05:57:01.790 2b11 Reusing old log /home/runner/workspace/sessions/smart/session-smart/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/000064.log 
+2025/08/24-05:57:02.272 2b37 Level-0 table #71: started
+2025/08/24-05:57:02.291 2b37 Level-0 table #71: 289249 bytes OK
+2025/08/24-05:57:02.299 2b37 Delete type=0 #64
+2025/08/24-05:57:02.300 2b0d Manual compaction at level-0 from '\x00\x1b\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x1c\x00\x00\x00' @ 0 : 0; will stop at (end)
+2025/08/24-05:57:02.302 2b34 Level-0 table #73: started
+2025/08/24-05:57:02.304 2b34 Level-0 table #73: 435 bytes OK
+2025/08/24-05:57:02.316 2b34 Delete type=0 #70
+2025/08/24-05:57:02.317 2b0d Manual compaction at level-0 from '\x00\x1c\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x1d\x00\x00\x00' @ 0 : 0; will stop at '\x00\x1c\x00\x00\x05' @ 356429 : 0
+2025/08/24-05:57:02.317 2b0d Compacting 1@0 + 1@1 files
+2025/08/24-05:57:02.340 2b0d Generated table #74@0: 9736 keys, 175801 bytes
+2025/08/24-05:57:02.340 2b0d Compacted 1@0 + 1@1 files => 175801 bytes
+2025/08/24-05:57:02.347 2b0d compacted to: files[ 0 1 2 0 0 0 0 ]
+2025/08/24-05:57:02.348 2b0d Manual compaction at level-0 from '\x00\x1c\x00\x00\x05' @ 356429 : 0 .. '\x00\x1d\x00\x00\x00' @ 0 : 0; will stop at (end)
+2025/08/24-05:57:02.406 2b0d Compacting 1@1 + 2@2 files
+2025/08/24-05:57:02.463 2b0d Generated table #75@1: 35883 keys, 2189358 bytes
+2025/08/24-05:57:02.501 2b0d Generated table #76@1: 50947 keys, 1241626 bytes
+2025/08/24-05:57:02.501 2b0d Compacted 1@1 + 2@2 files => 3430984 bytes
+2025/08/24-05:57:02.507 2b0d compacted to: files[ 0 0 2 0 0 0 0 ]
+2025/08/24-05:57:02.507 2b0d Delete type=2 #67
+2025/08/24-05:57:02.507 2b0d Delete type=2 #68
+2025/08/24-05:57:02.507 2b0d Delete type=2 #71
+2025/08/24-05:57:02.507 2b0d Delete type=2 #73
+2025/08/24-05:57:02.507 2b0d Delete type=2 #74

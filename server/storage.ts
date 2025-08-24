@@ -153,8 +153,12 @@ export class DatabaseStorage implements IStorage {
     return await db.insert(contacts).values(contactList).returning();
   }
 
-  async getMessages(limit = 50): Promise<(Message & { device: Device | null; contact: Contact | null; template: Template | null })[]> {
-    const result = await db.select({
+  async getMessages(limit = 50, filters?: {
+    type?: string;
+    deviceId?: string;
+    status?: string;
+  }): Promise<(Message & { device: Device | null; contact: Contact | null; template: Template | null })[]> {
+    let query = db.select({
       id: messages.id,
       deviceId: messages.deviceId,
       contactId: messages.contactId,
@@ -173,9 +177,27 @@ export class DatabaseStorage implements IStorage {
     .from(messages)
     .leftJoin(devices, eq(messages.deviceId, devices.id))
     .leftJoin(contacts, eq(messages.contactId, contacts.id))
-    .leftJoin(templates, eq(messages.templateId, templates.id))
-    .orderBy(desc(messages.createdAt))
-    .limit(limit);
+    .leftJoin(templates, eq(messages.templateId, templates.id));
+
+    // Apply filters
+    const conditions = [];
+    if (filters?.type) {
+      conditions.push(eq(messages.type, filters.type));
+    }
+    if (filters?.deviceId) {
+      conditions.push(eq(messages.deviceId, filters.deviceId));
+    }
+    if (filters?.status) {
+      conditions.push(eq(messages.status, filters.status));
+    }
+
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+
+    const result = await query
+      .orderBy(desc(messages.createdAt))
+      .limit(limit);
 
     return result;
   }

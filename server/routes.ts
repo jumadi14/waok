@@ -239,7 +239,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/messages", async (req, res) => {
     try {
       const limit = req.query.limit ? parseInt(req.query.limit as string) : 50;
-      const messages = await storage.getMessages(limit);
+      const deviceId = req.query.deviceId as string;
+      const status = req.query.status as string;
+      
+      // Only fetch outbound messages with optional filtering
+      const messages = await storage.getMessages(limit, {
+        type: 'outbound', // Only outbound messages
+        deviceId,
+        status
+      });
       res.json(messages);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch messages" });

@@ -144,6 +144,18 @@ class QueueProcessor {
           status: 'pending'
         });
 
+        // Create message record immediately with pending status for history
+        await storage.createMessage({
+          deviceId: blast.deviceId,
+          contactId: contact.id,
+          templateId: blast.templateId,
+          content: messageContent,
+          imageUrl: blast.imageUrl,
+          type: 'outbound',
+          status: 'pending',
+          scheduledAt: scheduledAt
+        });
+
         queuedCount++;
       }
 

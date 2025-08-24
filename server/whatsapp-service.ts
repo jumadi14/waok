@@ -243,10 +243,31 @@ class WhatsAppService {
         };
       }
 
-      // Format phone number
-      const formattedNumber = phoneNumber.includes('@c.us') 
-        ? phoneNumber 
-        : `${phoneNumber}@c.us`;
+      // Format phone number properly for WhatsApp Web.js
+      let formattedNumber = phoneNumber;
+      
+      // Remove any existing @c.us suffix
+      if (formattedNumber.includes('@c.us')) {
+        formattedNumber = formattedNumber.replace('@c.us', '');
+      }
+      
+      // Remove any non-numeric characters except +
+      formattedNumber = formattedNumber.replace(/[^0-9+]/g, '');
+      
+      // Ensure it starts with country code (62 for Indonesia)
+      if (formattedNumber.startsWith('0')) {
+        formattedNumber = '62' + formattedNumber.substring(1);
+      } else if (!formattedNumber.startsWith('62') && !formattedNumber.startsWith('+62')) {
+        formattedNumber = '62' + formattedNumber;
+      }
+      
+      // Remove + if present
+      formattedNumber = formattedNumber.replace('+', '');
+      
+      // Add @c.us suffix
+      formattedNumber = `${formattedNumber}@c.us`;
+      
+      console.log(`Original: ${phoneNumber} → Formatted: ${formattedNumber}`);
 
       let messageId: string;
 

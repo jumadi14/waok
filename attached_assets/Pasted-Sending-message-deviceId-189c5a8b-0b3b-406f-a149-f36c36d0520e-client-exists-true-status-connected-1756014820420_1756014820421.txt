@@ -1,0 +1,23 @@
+Sending message: deviceId=189c5a8b-0b3b-406f-a149-f36c36d0520e, client exists=true, status=connected
+Active clients: [ '189c5a8b-0b3b-406f-a149-f36c36d0520e' ]
+Error sending message: Error: Evaluation failed: b
+    at ExecutionContext._ExecutionContext_evaluate (/home/runner/workspace/node_modules/whatsapp-web.js/node_modules/puppeteer-core/src/common/ExecutionContext.ts:294:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ExecutionContext.evaluate (/home/runner/workspace/node_modules/whatsapp-web.js/node_modules/puppeteer-core/src/common/ExecutionContext.ts:137:12)
+    at async Client.sendMessage (/home/runner/workspace/node_modules/whatsapp-web.js/src/Client.js:1003:25)
+    at async WhatsAppService.sendMessage (/home/runner/workspace/server/whatsapp-service.ts:262:29)
+    at async QueueProcessor.processQueuedMessages (/home/runner/workspace/server/queue-processor.ts:191:24)
+    at async QueueProcessor.processQueue (/home/runner/workspace/server/queue-processor.ts:46:7)
+Failed to send message to 0811320053505: Error: Evaluation failed: b
+Queue processing completed: 0 sent, 1 failed
+Sending message: deviceId=189c5a8b-0b3b-406f-a149-f36c36d0520e, client exists=true, status=connected
+Active clients: [ '189c5a8b-0b3b-406f-a149-f36c36d0520e' ]
+Error sending message: Error: Evaluation failed: b
+    at ExecutionContext._ExecutionContext_evaluate (/home/runner/workspace/node_modules/whatsapp-web.js/node_modules/puppeteer-core/src/common/ExecutionContext.ts:294:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ExecutionContext.evaluate (/home/runner/workspace/node_modules/whatsapp-web.js/node_modules/puppeteer-core/src/common/ExecutionContext.ts:137:12)
+    at async Client.sendMessage (/home/runner/workspace/node_modules/whatsapp-web.js/src/Client.js:1003:25)
+    at async WhatsAppService.sendMessage (/home/runner/workspace/server/whatsapp-service.ts:262:29)
+    at async QueueProcessor.processQueuedMessages (/home/runner/workspace/server/queue-processor.ts:191:24)
+    at async QueueProcessor.processQueue (/home/runner/workspace/server/queue-processor.ts:46:7)
+Failed to send message to 085358888599: Error: 

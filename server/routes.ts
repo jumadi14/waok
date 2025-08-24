@@ -67,13 +67,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete("/api/devices/:id", async (req, res) => {
     try {
       const { id } = req.params;
+      
+      // First logout the WhatsApp client if connected
+      await whatsappService.logoutDevice(id);
+      
       const success = await storage.deleteDevice(id);
       if (!success) {
         return res.status(404).json({ message: "Device not found" });
       }
       res.json({ message: "Device deleted successfully" });
     } catch (error) {
-      res.status(500).json({ message: "Failed to delete device" });
+      console.error("Error deleting device:", error);
+      res.status(500).json({ message: "Failed to delete device", error: String(error) });
     }
   });
 

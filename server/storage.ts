@@ -96,8 +96,19 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteDevice(id: string): Promise<boolean> {
-    const result = await db.delete(devices).where(eq(devices.id, id));
-    return (result.rowCount ?? 0) > 0;
+    try {
+      // Delete related records first to avoid foreign key constraint errors
+      await db.delete(messageQueue).where(eq(messageQueue.deviceId, id));
+      await db.delete(messageBlasts).where(eq(messageBlasts.deviceId, id));
+      await db.delete(messages).where(eq(messages.deviceId, id));
+      
+      // Now delete the device
+      const result = await db.delete(devices).where(eq(devices.id, id));
+      return (result.rowCount ?? 0) > 0;
+    } catch (error) {
+      console.error("Error in deleteDevice:", error);
+      throw error;
+    }
   }
 
   async getTemplates(): Promise<Template[]> {
@@ -240,7 +251,7 @@ export class DatabaseStorage implements IStorage {
       ));
 
     const queueResult = await db.select({ count: count() }).from(messageQueue)
-      .where(eq(messageQueue.processedAt, sql`NULL`));
+      .where(eq(messageQueue.status, "pending"));
 
     const devicesCount = devicesResult[0]?.count || 0;
     const messagesCount = messagesResult[0]?.count || 0;

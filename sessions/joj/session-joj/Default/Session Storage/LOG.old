@@ -1,2 +1,3 @@
-2025/08/24-06:03:59.810 2d32 Creating DB /home/runner/workspace/sessions/joj/session-joj/Default/Session Storage since it was missing.
-2025/08/24-06:03:59.818 2d32 Reusing MANIFEST /home/runner/workspace/sessions/joj/session-joj/Default/Session Storage/MANIFEST-000001
+2025/08/24-06:08:11.445 3071 Reusing MANIFEST /home/runner/workspace/sessions/joj/session-joj/Default/Session Storage/MANIFEST-000001
+2025/08/24-06:08:11.445 3071 Recovering log #3
+2025/08/24-06:08:11.445 3071 Reusing old log /home/runner/workspace/sessions/joj/session-joj/Default/Session Storage/000003.log 

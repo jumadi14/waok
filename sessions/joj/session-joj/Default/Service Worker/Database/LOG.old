@@ -1,2 +1,3 @@
-2025/08/24-06:04:00.377 2d39 Creating DB /home/runner/workspace/sessions/joj/session-joj/Default/Service Worker/Database since it was missing.
-2025/08/24-06:04:00.385 2d39 Reusing MANIFEST /home/runner/workspace/sessions/joj/session-joj/Default/Service Worker/Database/MANIFEST-000001
+2025/08/24-06:08:11.039 307b Reusing MANIFEST /home/runner/workspace/sessions/joj/session-joj/Default/Service Worker/Database/MANIFEST-000001
+2025/08/24-06:08:11.041 307b Recovering log #3
+2025/08/24-06:08:11.041 307b Reusing old log /home/runner/workspace/sessions/joj/session-joj/Default/Service Worker/Database/000003.log 

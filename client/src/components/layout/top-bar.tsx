@@ -4,7 +4,14 @@ import { Button } from "@/components/ui/button";
 import { queryClient } from "@/lib/queryClient";
 
 export function TopBar() {
-  const { data: stats = { devicesCount: 0, messagesCount: 0, deliveryRate: 0, queueCount: 0 } } = useQuery({
+  const {
+    data: stats = {
+      devicesCount: 0,
+      messagesCount: 0,
+      deliveryRate: 0,
+      queueCount: 0,
+    },
+  } = useQuery({
     queryKey: ["/api/stats"],
   });
 
@@ -17,7 +24,9 @@ export function TopBar() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-semibold text-slate-800">Dashboard</h2>
-          <p className="text-slate-500 mt-1">Monitor your WhatsApp business operations</p>
+          <p className="text-slate-500 mt-1">
+            Monitor WhatsApp business operations PT Muria Global Mandiri
+          </p>
         </div>
         <div className="flex items-center space-x-4">
           {/* Status Indicator */}
@@ -28,9 +37,9 @@ export function TopBar() {
             </span>
           </div>
           {/* Refresh Button */}
-          <Button 
-            variant="ghost" 
-            size="sm" 
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={handleRefresh}
             data-testid="button-refresh"
           >
